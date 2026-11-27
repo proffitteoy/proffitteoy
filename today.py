@@ -42,7 +42,7 @@ def graphql(query: str, variables: dict[str, Any]) -> dict[str, Any]:
                 response.raise_for_status()
                 payload = response.json()
                 if payload.get("errors"):
-                    raise RuntimeError(payload["errors"])
+                    raise RuntimeError("GitHub GraphQL returned an error; no results published.")
                 return payload["data"]
         except requests.RequestException:
             if attempt == 4:
@@ -77,6 +77,7 @@ def repositories(affiliations: list[str], owner_id: str) -> list[dict[str, Any]]
           orderBy: {field: NAME, direction: ASC}
         ) {
           nodes {
+            isPrivate
             nameWithOwner
             stargazerCount
             defaultBranchRef {
@@ -216,13 +217,22 @@ def load_cache() -> tuple[bool, dict[str, CacheEntry]]:
     return versioned, cache
 
 
-def write_cache(cache: dict[str, CacheEntry]) -> None:
+def public_cache_ids(repo_nodes: list[dict[str, Any]]) -> set[str]:
+    return {
+        hashlib.sha256(repository["nameWithOwner"].encode()).hexdigest()
+        for repository in repo_nodes
+        if repository.get("isPrivate") is False
+    }
+
+
+def write_cache(cache: dict[str, CacheEntry], public_ids: set[str]) -> None:
     CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     body = "".join(
         f"{identifier}\t{total}\t{commits}\t{additions}\t{deletions}\t{newest_oid}\n"
         for identifier, (total, commits, additions, deletions, newest_oid) in sorted(
             cache.items()
         )
+        if identifier in public_ids
     )
     CACHE_PATH.write_text(f"{CACHE_VERSION}\n{body}", encoding="utf-8")
 
@@ -231,16 +241,17 @@ def initialize_cache(
     owner_id: str, repo_nodes: list[dict[str, Any]]
 ) -> dict[str, CacheEntry]:
     cache: dict[str, CacheEntry] = {}
-    for repository in repo_nodes:
+    public_ids = public_cache_ids(repo_nodes)
+    for index, repository in enumerate(repo_nodes, 1):
         name = repository["nameWithOwner"]
         identifier = hashlib.sha256(name.encode()).hexdigest()
-        print(f"Initial scan: {name}", flush=True)
+        print(f"Initial scan: repository {index}/{len(repo_nodes)}", flush=True)
         entry = scan_repository(owner_id, name)
         expected_total, expected_oid = repository_state(repository)
         if entry[0] != expected_total or entry[4] != expected_oid:
-            raise RuntimeError(f"Repository changed during initial scan: {name}")
+            raise RuntimeError("Repository history changed during initial scan; retry.")
         cache[identifier] = entry
-        write_cache(cache)
+        write_cache(cache, public_ids)
     return cache
 
 
@@ -253,14 +264,11 @@ def increment_cache(
             "Incremental cache is not initialized; run initialize_profile.py once."
         )
 
-    current_identifiers = {
-        hashlib.sha256(repository["nameWithOwner"].encode()).hexdigest()
-        for repository in repo_nodes
-    }
+    public_ids = public_cache_ids(repo_nodes)
     cache = {
         identifier: entry
         for identifier, entry in old_cache.items()
-        if identifier in current_identifiers
+        if identifier in public_ids
     }
 
     for repository in repo_nodes:
@@ -286,22 +294,23 @@ def increment_cache(
                     newest_oid,
                 )
                 print(
-                    f"Incremented {name}: +{delta_commits} commits, "
+                    f"Refreshed public cache: +{delta_commits} commits, "
                     f"+{delta_add} lines, -{delta_del} lines",
                     flush=True,
                 )
-                write_cache(cache)
+                write_cache(cache, public_ids)
                 continue
 
         reason = "new repository" if previous is None else "history changed"
-        print(f"Rebuilding {name} ({reason})", flush=True)
+        if identifier in public_ids:
+            print(f"Rebuilding public cache entry ({reason})", flush=True)
         entry = scan_repository(owner_id, name)
         if entry[0] != current_total or entry[4] != current_oid:
-            raise RuntimeError(f"Repository changed during refresh: {name}")
+            raise RuntimeError("Repository history changed during refresh; retry.")
         cache[identifier] = entry
-        write_cache(cache)
+        write_cache(cache, public_ids)
 
-    write_cache(cache)
+    write_cache(cache, public_ids)
     return cache
 
 
