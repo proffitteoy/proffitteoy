@@ -59,10 +59,8 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 
 | Project | Description |
 | --- | --- |
-| <a href="https://github.com/proffitteoy/anime-avatar-runtime"><strong>anime-avatar-runtime</strong></a> | <sub>RESEARCH · ARCHIVED</sub><br/>Research on continuous generation, state persistence, and failure recovery for anime characters.<br/><code>Python</code> <code>Video Generation</code> |
 | <a href="https://github.com/open-ani/animeko"><strong>open-ani/animeko</strong></a> | <sub>OPEN SOURCE CONTRIBUTION</sub><br/>Development of CNN-based CAPTCHA recognition algorithms.<br/><code>Kotlin Multiplatform</code> <code>Android</code> |
 | <a href="https://github.com/GUDHI/gudhi-devel"><strong>GUDHI/gudhi-devel</strong></a> | <sub>OPEN SOURCE CONTRIBUTION</sub><br/>Correctness fixes and cross-platform validation for core mathematical algorithms.<br/><code>C++</code> <code>Bottleneck Distance</code> <code>Python</code> |
-| <a href="https://github.com/proffitteoy/Iris-Terminal"><strong>Iris-Terminal</strong></a> | <sub>AI WORKBENCH</sub><br/>A local-first AI4MATH workbench.<br/><code>Local-first</code> <code>Research Workspace</code> |
 | <a href="https://github.com/gduf-community/ai-data-competitions-ui"><strong>ai-data-competitions-ui</strong></a> | <sub>CAMPUS COMPETITION UI</sub><br/>A college-level service website for student competitions.<br/><code>Next.js</code> <code>React</code> |
 | <a href="https://github.com/proffitteoy/Mathematician-Humanizer"><strong>Mathematician-Humanizer</strong></a> | <sub>WRITING RESEARCH</sub><br/>A skill for mathematicians to make AI-generated writing sound more natural.<br/><code>Python</code> <code>Style Modeling</code> |
 
