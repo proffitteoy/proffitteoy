@@ -17,24 +17,23 @@
 
 <img src="./assets/generated/profile-math.png" alt="Morning sunlight in the mathematics studio, with homology notes, topology books, and a chain complex on the whiteboard" width="100%">
 
-### About Me
+## Hi, I'm Xuanliang Li 👋
 
-Hi, I'm Xuanliang Li, a mathematics undergraduate interested in algebraic topology, topological data analysis, and mathematical computation. I study homology and persistence, and work on turning mathematical constructions into algorithms that can be checked and used.
+I'm a third-year mathematics undergraduate focused on data science and machine learning engineering, with over five years of programming experience. I enjoy breaking complex problems down into simple mathematical models and turning them into interpretable software solutions. I believe in the open-source community and actively contribute to its development.
 
-### Research Interests
+### 👺 About Me
 
-- Homology operators and boundary-matrix methods.
-- Persistent homology and distances between persistence diagrams.
-- Computational topology and topological features of data.
+- My current focus is topological data analysis, with several papers in pure mathematics, applied mathematics, and computer science.
+- I author and collaborate on a range of topological data analysis libraries.
 
-### Research & Mathematical Software
+## Projects
 
-| Project | Focus |
+| Project | Description |
 | --- | --- |
-| [homology-operator](https://github.com/proffitteoy/homology-operator) / [homology-operator-lab](https://github.com/proffitteoy/homology-operator-lab) | Boundary-matrix-driven homology operators combining persistent homology and geometric information. |
-| [early-rumor-propagation-tda](https://github.com/proffitteoy/early-rumor-propagation-tda) | Topological feature construction and persistent homology analysis of early rumor propagation trees. |
-| [Topp](https://github.com/proffitteoy/Topp) | Bottleneck and Wasserstein distances for topological data analysis, with exact matching. |
-| [cocycle-rs](https://github.com/Aequiludium/cocycle-rs) | Persistent homology and persistence diagram distances in Rust. |
+| <a href="https://github.com/proffitteoy/early-rumor-propagation-tda"><strong>early-rumor-propagation-tda</strong></a> | <sub>RESEARCH · PAPER SUBMITTED</sub><br/>Topological feature construction and persistent homology analysis of early rumor propagation trees.<br/><code>TDA</code> <code>Research</code> |
+| <a href="https://github.com/proffitteoy/homology-operator"><strong>homology-operator</strong></a> / <a href="https://github.com/proffitteoy/homology-operator-lab"><strong>homology-operator-lab</strong></a> | <sub>RESEARCH · MANUSCRIPT IN PROGRESS</sub><br/>Boundary-matrix-driven homology operators combining persistent homology and geometric information.<br/><code>TDA</code> <code>F₂ Homology</code> |
+| <a href="https://github.com/proffitteoy/Topp"><strong>Topp</strong></a> | <sub>RESEARCH · UNDER EXTERNAL REVIEW</sub><br/>A high-performance Python library for computing bottleneck and Wasserstein distances in topological data analysis.<br/><code>TDA</code> <code>Python</code> <code>Exact Matching</code> |
+| <a href="https://github.com/Aequiludium/cocycle-rs"><strong>cocycle-rs</strong></a> | <sub>TDA LIBRARY</sub><br/>A pure Rust library for topological data analysis, supporting persistent homology and persistence diagram distances.<br/><code>Rust</code> <code>TDA</code> <code>Persistence</code> |
 
 [Switch to Programming](#user-content-programming-mode)
 
@@ -47,23 +46,25 @@ Hi, I'm Xuanliang Li, a mathematics undergraduate interested in algebraic topolo
 
 <img src="./assets/generated/profile-code.png" alt="Late-night code studio with a C++ editor, a test terminal, and debugging notes under a desk lamp" width="100%">
 
-### About Me
+## Hi, I'm Xuanliang Li 👋
 
-Hi, I'm Xuanliang Li. I develop mathematical software and contribute to open-source projects. My work spans scientific computing, AI4MATH tools, machine learning, and web applications. I enjoy breaking complex problems into small models and turning them into interpretable software.
+I'm a third-year mathematics undergraduate focused on data science and machine learning engineering, with over five years of programming experience. I enjoy breaking complex problems down into simple mathematical models and turning them into interpretable software solutions. I believe in the open-source community and actively contribute to its development.
 
-### Open Source Contributions
+### 👺 About Me
 
-- [GUDHI](https://github.com/GUDHI/gudhi-devel): correctness fixes and cross-platform validation for core mathematical algorithms.
-- [open-ani/animeko](https://github.com/open-ani/animeko): CNN-based CAPTCHA recognition.
+- I work on machine learning problems such as prediction, anomaly detection, and classification in open-source projects.
+- I lead my university's AI and quantitative investment organizations, with a focus on building academic platforms.
 
-### Software & Tools
+## Projects
 
-| Project | Focus |
+| Project | Description |
 | --- | --- |
-| [Iris-Terminal](https://github.com/proffitteoy/Iris-Terminal) | A local-first AI4MATH workbench. |
-| [ai-data-competitions-ui](https://github.com/gduf-community/ai-data-competitions-ui) | A college-level service website for student competitions, built with Next.js and React. |
-| [Mathematician-Humanizer](https://github.com/proffitteoy/Mathematician-Humanizer) | Writing tools and style modeling for mathematical prose. |
-| [anime-avatar-runtime](https://github.com/proffitteoy/anime-avatar-runtime) | Archived work on continuous generation, state persistence, and failure recovery for anime characters. |
+| <a href="https://github.com/proffitteoy/anime-avatar-runtime"><strong>anime-avatar-runtime</strong></a> | <sub>RESEARCH · ARCHIVED</sub><br/>Research on continuous generation, state persistence, and failure recovery for anime characters.<br/><code>Python</code> <code>Video Generation</code> |
+| <a href="https://github.com/open-ani/animeko"><strong>open-ani/animeko</strong></a> | <sub>OPEN SOURCE CONTRIBUTION</sub><br/>Development of CNN-based CAPTCHA recognition algorithms.<br/><code>Kotlin Multiplatform</code> <code>Android</code> |
+| <a href="https://github.com/GUDHI/gudhi-devel"><strong>GUDHI/gudhi-devel</strong></a> | <sub>OPEN SOURCE CONTRIBUTION</sub><br/>Correctness fixes and cross-platform validation for core mathematical algorithms.<br/><code>C++</code> <code>Bottleneck Distance</code> <code>Python</code> |
+| <a href="https://github.com/proffitteoy/Iris-Terminal"><strong>Iris-Terminal</strong></a> | <sub>AI WORKBENCH</sub><br/>A local-first AI4MATH workbench.<br/><code>Local-first</code> <code>Research Workspace</code> |
+| <a href="https://github.com/gduf-community/ai-data-competitions-ui"><strong>ai-data-competitions-ui</strong></a> | <sub>CAMPUS COMPETITION UI</sub><br/>A college-level service website for student competitions.<br/><code>Next.js</code> <code>React</code> |
+| <a href="https://github.com/proffitteoy/Mathematician-Humanizer"><strong>Mathematician-Humanizer</strong></a> | <sub>WRITING RESEARCH</sub><br/>A skill for mathematicians to make AI-generated writing sound more natural.<br/><code>Python</code> <code>Style Modeling</code> |
 
 [Switch to Mathematics](#user-content-mathematics-mode)
 
@@ -71,5 +72,5 @@ Hi, I'm Xuanliang Li. I develop mathematical software and contribute to open-sou
 
 ---
 
-I’m always glad to connect about mathematics, TDA, AI, and open-source projects.
-[Blog](https://nothing-new.cn/) · [Email](mailto:proffitteoy@gmail.com)
+> [!NOTE]
+> I’m always glad to connect about mathematics, TDA, AI, and open-source projects. I share notes on [my blog](https://nothing-new.cn/) and enjoy exchanging ideas or blog links. Reach me by [email](mailto:proffitteoy@gmail.com).
