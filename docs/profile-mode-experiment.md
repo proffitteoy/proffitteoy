@@ -121,3 +121,72 @@ Open the [branch README](https://github.com/proffitteoy/proffitteoy/blob/codex/p
 Record browser/version, both `open` values, and scroll position after each action. Fragment navigation can scroll the page, and the active summary can be closed manually; the design is an accordion with navigation buttons rather than a locked tab widget.
 
 Do not merge or describe the profile as fully validated until the pending checks have evidence.
+
+## Native summary layout probes
+
+These isolated controls test layout and activation. They do not replace the profile README. Results are recorded after testing the actual GitHub page.
+
+### A. Native summaries with full-width bodies
+
+<details name="probe-stacked" open>
+<summary><img src="../assets/ui/math-button.svg?v=compact-day-night" width="160" height="32" alt="Stacked probe Mathematics"></summary>
+
+<p>Stacked mathematics body. This paragraph measures the available content width.</p>
+
+</details>
+
+<details name="probe-stacked">
+<summary><img src="../assets/ui/code-button.svg?v=compact-day-night" width="160" height="32" alt="Stacked probe Programming"></summary>
+
+<p>Stacked programming body. This paragraph measures the available content width.</p>
+
+</details>
+
+### B. Native summaries in two table columns
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+<details name="probe-columns" open>
+<summary><img src="../assets/ui/math-button.svg?v=compact-day-night" width="160" height="32" alt="Column probe Mathematics"></summary>
+<p>Column mathematics body. This paragraph measures the content available inside its table cell.</p>
+</details>
+</td>
+<td width="50%" valign="top">
+<details name="probe-columns">
+<summary><img src="../assets/ui/code-button.svg?v=compact-day-night" width="160" height="32" alt="Column probe Programming"></summary>
+<p>Column programming body. This paragraph measures the content available inside its table cell.</p>
+</details>
+</td>
+</tr>
+</table>
+
+### C. Ordinary and exact-target fragment comparison
+
+[Ordinary Mathematics](#anchor-probe-mathematics) · [Ordinary Programming](#anchor-probe-programming)
+
+[Exact Mathematics](#user-content-anchor-probe-mathematics) · [Exact Programming](#user-content-anchor-probe-programming)
+
+<details name="probe-anchor" open>
+<summary>Anchor probe Mathematics</summary>
+
+### Anchor Probe Mathematics
+
+Mathematics anchor body.
+
+</details>
+
+<details name="probe-anchor">
+<summary>Anchor probe Programming</summary>
+
+### Anchor Probe Programming
+
+Programming anchor body.
+
+</details>
+
+### Source scope
+
+[GitHub Community #211160](https://github.com/orgs/community/discussions/211160), opened on 2026-10-24 with follow-up on 2026-11-02, reports navigation through the README Outline sidebar. The report does not test the explicit `#user-content-...` links used by this profile. Its standalone HTML example gives the target a literal matching ID. These are different navigation paths and require separate tests.
+
+[GitHub Community #14964](https://github.com/orgs/community/discussions/14964) is an unanswered request for native profile Markdown tabs. [GitHub's collapsed-section documentation](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections) documents details, summary and the default open attribute. It does not establish shared tab-panel layout or custom selected-button styling.
