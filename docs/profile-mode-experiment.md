@@ -36,11 +36,30 @@ The API alone does not generate the heading anchors, so the published branch pag
 
 ## Profile wording
 
-The wording comes from the [pre-experiment README](https://github.com/proffitteoy/proffitteoy/blob/04c2d5b4b091a19052a11a12024f02293a23aeb5/README.md). Both panels reuse its full greeting and introduction. The four original About Me bullets are split between the two modes. All ten original project descriptions, status labels, technology tags, and the contact note are retained. The original relative project order is preserved within each mode.
+The wording comes from the [pre-experiment README](https://github.com/proffitteoy/proffitteoy/blob/04c2d5b4b091a19052a11a12024f02293a23aeb5/README.md). Both panels reuse its full greeting and introduction. The four original About Me bullets and the full contact note are retained. The eight selected projects keep their original descriptions and technology tags. Role labels for Topp and Mathematician-Humanizer identify a distance library and a writing tool. Project selection and order now follow the primary output and contribution scope described below.
 
 The new research-interest list and rewritten biographies have been removed. The mathematics button uses the original focus, Topological Data Analysis, as a single caption. It no longer presents topology, homology, and TDA as coordinate categories.
 
-The heading names in the historical interaction snapshots below refer to the revisions tested. The restored copy uses the original About Me and Projects headings. Future body checks should use the mathematics bullet beginning "My current focus is topological data analysis" and the programming bullet beginning "I work on machine learning problems", together with the respective artwork. The mode fragment targets and exclusive group are unchanged.
+The heading names in the historical interaction snapshots below refer to the revisions tested. The biography uses the original About Me heading; the project sections identify research, mathematical software, and applications. Future body checks should use the mathematics bullet beginning "My current focus is topological data analysis" and the programming bullet beginning "I work on machine learning problems", together with the respective artwork. The mode fragment targets and exclusive group are unchanged.
+
+## Project selection and order
+
+The user removed anime-avatar-runtime and Iris-Terminal from the profile. They are absent from the current README; mentions in dated browser evidence describe earlier revisions.
+
+Classification follows the primary deliverable. The mathematics panel presents research: the homology-operator-lab proof and research repository first, with its implementation linked alongside it, then the applied TDA study of propagation trees. The cocycle-rs and Topp libraries are software deliverables. GUDHI is listed with the profile owner's scoped upstream contributions.
+
+The programming order prioritizes mathematical and algorithmic depth, implementation breadth, and the scope of the owner's actual work.
+
+| Order | Project | Basis in the owning README or contribution record |
+| --- | --- | --- |
+| Mathematics 1 | [homology-operator-lab](https://github.com/proffitteoy/homology-operator-lab/blob/main/README.md) | Operator constructions, proofs, counterexamples, persistence and geometric research. Its downstream implementation remains linked in the same family. |
+| Mathematics 2 | [early-rumor-propagation-tda](https://github.com/proffitteoy/early-rumor-propagation-tda/blob/main/README.md) | Applied TDA research, feature construction and statistical learning experiments. |
+| Programming 1 | [cocycle-rs](https://github.com/Aequiludium/cocycle-rs/blob/main/README.md) | A general TDA implementation covering filtered complexes, persistence over prime fields, representatives and diagram distances. |
+| Programming 2 | [Topp](https://github.com/proffitteoy/Topp/blob/main/README.md) | Specialized exact distance algorithms, a C++20 kernel and reusable native batch operations behind a Python API. |
+| Programming 3 | [GUDHI contributions](https://github.com/GUDHI/gudhi-devel/pulls?q=is%3Apr+author%3Aproffitteoy) | Scoped mathematical-algorithm contributions, including multi-field cohomology and bottleneck-distance correctness fixes. |
+| Programming 4 | [ai-data-competitions-ui](https://github.com/gduf-community/ai-data-competitions-ui/blob/main/README.md) | A multi-workflow Web system with SSR, BFF, authentication, registration, Q&A and management interfaces. |
+| Programming 5 | [Mathematician-Humanizer](https://github.com/proffitteoy/Mathematician-Humanizer/blob/main/README.md) | Mathematical reading and writing tooling delivered as skills, CLI and MCP interfaces. |
+| Programming 6 | [animeko contributions](https://github.com/open-ani/animeko/pulls?q=is%3Apr+author%3Aproffitteoy) | CAPTCHA handling and other bounded application contributions. |
 
 ## Actual browser evidence
 
