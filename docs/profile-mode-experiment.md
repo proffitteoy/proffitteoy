@@ -34,6 +34,14 @@ The API alone does not generate the heading anchors, so the published branch pag
 | Opening Programming through its summary closes Mathematics | Passed on the updated profile |
 | Repeated-fragment click, keyboard operation, and other browsers | Pending browser tests |
 
+## Profile wording
+
+The wording comes from the [pre-experiment README](https://github.com/proffitteoy/proffitteoy/blob/04c2d5b4b091a19052a11a12024f02293a23aeb5/README.md). Both panels reuse its full greeting and introduction. The four original About Me bullets are split between the two modes. All ten original project descriptions, status labels, technology tags, and the contact note are retained. The original relative project order is preserved within each mode.
+
+The new research-interest list and rewritten biographies have been removed. The mathematics button uses the original focus, Topological Data Analysis, as a single caption. It no longer presents topology, homology, and TDA as coordinate categories.
+
+The heading names in the historical interaction snapshots below refer to the revisions tested. The restored copy uses the original About Me and Projects headings. Future body checks should use the mathematics bullet beginning "My current focus is topological data analysis" and the programming bullet beginning "I work on machine learning problems", together with the respective artwork. The mode fragment targets and exclusive group are unchanged.
+
 ## Actual browser evidence
 
 The following results were observed on 2026-12-06 in the Codex in-app browser. The engine version was not captured. States below come from the actual page accessibility tree, not from the HTML source alone.
