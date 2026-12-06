@@ -32,7 +32,8 @@ The API alone does not generate the heading anchors, so the published branch pag
 | Supplied images, mode introductions, headings, and project links switch together | Observed on updated profile `a0af2b9`: programming fragment reload, then click to Mathematics |
 | Morning artwork and text fit a narrow viewport | Visually observed at about 409 px wide |
 | Opening Programming through its summary closes Mathematics | Passed on the updated profile |
-| Repeated-fragment click, keyboard operation, and other browsers | Pending browser tests |
+| Repeated-fragment click in probe C | Failed: after manually closing Programming, the same exact fragment did not reopen it |
+| Keyboard operation in probe C | Enter on the plain Programming summary opened it and closed Mathematics; full profile and other browsers remain unverified |
 
 ## Profile wording
 
@@ -103,7 +104,32 @@ Yes in the tested in-app browser. The existing shared `name="profile-mode"` alre
 
 This confirms that both directions close the other panel, and opening a summary also respects the exclusive group. The images, biography, topic headings, and project table all belong to their respective bodies.
 
-A later sequence testing close/reopen with the same fragment timed out before producing a result. Repeated-fragment behavior, summary keyboard behavior, and other browsers remain unverified. A summary can still be closed manually, leaving neither panel open; the current implementation is an exclusive accordion, not a widget that forces exactly one tab to remain selected.
+The earlier sequence testing close/reopen with the same fragment timed out. The later controlled probe C reproduced a failure, recorded below. Enter on the plain summary in probe C passed; full-profile keyboard behavior and other browsers remain unverified. A summary can still be closed manually, leaving neither panel open; the current implementation is an exclusive accordion, not a widget that forces exactly one tab to remain selected.
+
+## Controlled results on 2026-12-06
+
+The native-summary proposal does not satisfy the combined requirement of two horizontal controls, a shared full-width body, and an automatically styled selected control. Verdict for that combined requirement: **NOT VERIFIED**. No profile README layout was replaced on the strength of this proposal.
+
+These measurements and actions used the actual GitHub Preview of this document at `0bc0bac`, in the Codex in-app browser. The browser engine version was not exposed by these observations. Browser-control timeouts were recovered before reading the resulting page state; a timed-out action was never counted as a pass without that check.
+
+| Probe / action | Observed result |
+| --- | --- |
+| A: sibling native summaries | Both details are article children, 846 px wide; their summary rows are vertically separated. |
+| B: details in two table cells | Summary rows share the same vertical coordinate, but each details is only 396 px wide and remains inside its own `td`. This does not create a shared output region. |
+| A: click the Programming image inside summary | GitHub wraps the bare image in an anchor. The click opened `assets/ui/code-button.svg?v=compact-day-night`; returning to the document showed Mathematics still open and Programming still closed. |
+| C: click Ordinary Programming | URL became `#anchor-probe-programming`; Mathematics remained open, Programming remained closed. |
+| C: click Exact Programming | URL became `#user-content-anchor-probe-programming`; Mathematics closed and Programming opened. |
+| C: close Programming through its plain summary | Both details closed; the exact Programming fragment remained in the URL. |
+| C: click Exact Programming again | Both details stayed closed. Repeating an unchanged fragment is a known failure in this environment. |
+| C: after returning to the document, press Enter on the plain Programming summary | Mathematics closed and Programming opened. Native summary activation respects the shared-name group. |
+
+The ordinary and exact fragment links were tested on the same page and group. The ordinary-link failure does not establish that the exact-target workaround never works; the exact-target success does not establish reliable tab behavior. Both paths have now been exercised, and the repeated-fragment failure limits the existing horizontal-link approach.
+
+The bare-image summary also has an independent problem: the rendered HTML contains `<summary><a ... href="...code-button.svg..."><img ...></a></summary>`. Clicking the image activates that anchor. Clicking the disclosure marker or a non-link part of the summary is a different action and must not be counted as a successful image-button test.
+
+A focused request to GitHub's official `POST /markdown` endpoint retained `<summary><picture><img ...></picture></summary>` without an image anchor, while preserving the shared details name. Probe D below tests that small correction on the actual page. API rendering alone is not an interaction pass.
+
+The existing SVG assets are fixed images; neither implementation supplies state-driven selected artwork. Native disclosure markers indicate open/closed state, but do not provide the requested custom tab selection style. The compact 160 × 32 sizing and distinct morning/night palettes remain in place.
 
 ## Browser acceptance steps
 
@@ -184,6 +210,26 @@ Mathematics anchor body.
 Programming anchor body.
 
 </details>
+
+### D. Picture-wrapped image summaries
+
+This is a control for the image-link problem in A, not a horizontal-tab layout. Each image is wrapped in `picture` to prevent GitHub from adding its automatic image link. The summaries still occupy separate rows.
+
+<details name="probe-picture" open>
+<summary><picture><img src="../assets/ui/math-button.svg?v=compact-day-night" width="160" height="32" alt="Picture probe Mathematics"></picture></summary>
+
+<p>Picture mathematics body. Its image is the native summary activation target.</p>
+
+</details>
+
+<details name="probe-picture">
+<summary><picture><img src="../assets/ui/code-button.svg?v=compact-day-night" width="160" height="32" alt="Picture probe Programming"></picture></summary>
+
+<p>Picture programming body. Its image is the native summary activation target.</p>
+
+</details>
+
+Actual-page interaction result: pending.
 
 ### Source scope
 
