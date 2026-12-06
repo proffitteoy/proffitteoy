@@ -27,11 +27,12 @@ The API alone does not generate the heading anchors, so the published branch pag
 | Both prefixed fragment links have matching target IDs inside the panels | Passed |
 | SVG buttons parse as standalone XML | Passed |
 | All local asset and documentation paths exist | Passed |
-| Programming button opens its panel and closes Mathematics | Passed on prototype `a228885`; latest click recheck interrupted by automation timeouts |
-| Mathematics button opens its panel and closes Programming | Passed on updated profile `a0af2b9` |
+| Programming button opens its panel and closes Mathematics | Passed on the updated profile; rechecked in the actual branch page |
+| Mathematics button opens its panel and closes Programming | Passed on the updated profile; rechecked in the actual branch page |
 | Supplied images, mode introductions, headings, and project links switch together | Observed on updated profile `a0af2b9`: programming fragment reload, then click to Mathematics |
 | Morning artwork and text fit a narrow viewport | Visually observed at about 409 px wide |
-| Summary toggle, repeated-fragment click, keyboard operation, and other browsers | Pending browser tests |
+| Opening Programming through its summary closes Mathematics | Passed on the updated profile |
+| Repeated-fragment click, keyboard operation, and other browsers | Pending browser tests |
 
 ## Actual browser evidence
 
@@ -48,7 +49,34 @@ The updated mathematics view was also inspected in a screenshot: the supplied mo
 
 The programming fragment reload showed the supplied `profile-code.png` and the engineering biography, plus GUDHI, animeko, and the software project table. Clicking Mathematics changed the URL to `#user-content-mathematics-mode`; the programming body disappeared from the accessibility tree and the supplied `profile-math.png`, mathematical biography, interests, and research projects appeared.
 
-These observations verify the core accordion/fragment mechanism in the tested environment and the updated panel ownership. Later automation calls repeatedly timed out, so the remaining boundary checks were not completed. In particular, do not infer that the newest Programming click, closing and reopening the same fragment, summary keyboard behavior, or cross-browser compatibility has passed.
+## Can the collapsed module rows be hidden?
+
+Not with the presentation controls tested in GitHub README rendering. Fresh requests to GitHub's official `POST /markdown` endpoint on 2026-12-06 produced these results:
+
+| Input on summary | Rendered result |
+| --- | --- |
+| `hidden` | Attribute removed |
+| `style="display:none;list-style:none"` | Attribute removed |
+| `class="sr-only visually-hidden d-none"` | Attribute removed |
+| `aria-hidden="true"` | Attribute removed; this would not visually hide the row anyway |
+| A `style` element containing `summary {display:none}` | Escaped into text rather than applied |
+
+An empty summary would still leave the native disclosure marker. The profile therefore retains named, accessible summaries instead of claiming a fully hidden tab interface. The inactive body is hidden; its summary row remains visible. A separate webpage could use CSS or JavaScript for a tab interface, while separate Markdown pages would navigate away from the profile.
+
+## Does choosing one mode close the other?
+
+Yes in the tested in-app browser. The existing shared `name="profile-mode"` already supplies the exclusive group; no extra image service or script was added. A fresh test of the current branch page (README content revision `a0af2b9`, branch head `42b6a55` before this documentation update) read both actual DOM `open` attributes after each user action:
+
+| Action | Mathematics open | Programming open | Visible body check |
+| --- | --- | --- | --- |
+| Initial load without fragment | true | false | Mathematics content |
+| Click Programming image button | false | true | Open Source Contributions present; Research Interests absent |
+| Click Mathematics image button | true | false | Research Interests present; Open Source Contributions absent |
+| Click Programming summary | false | true | Programming content |
+
+This confirms that both directions close the other panel, and opening a summary also respects the exclusive group. The images, biography, topic headings, and project table all belong to their respective bodies.
+
+A later sequence testing close/reopen with the same fragment timed out before producing a result. Repeated-fragment behavior, summary keyboard behavior, and other browsers remain unverified. A summary can still be closed manually, leaving neither panel open; the current implementation is an exclusive accordion, not a widget that forces exactly one tab to remain selected.
 
 ## Browser acceptance steps
 
