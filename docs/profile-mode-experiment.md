@@ -33,6 +33,8 @@ The API alone does not generate the heading anchors, so the published branch pag
 | Morning artwork and text fit a narrow viewport | Visually observed at about 409 px wide |
 | Opening Programming through its summary closes Mathematics | Passed on the updated profile |
 | Repeated-fragment click in probe C | Failed: after manually closing Programming, the same exact fragment did not reopen it |
+| Horizontal summaries with shared full-width body in E–G | Not met; measured on the actual page, including a 390 px viewport for F |
+| Selected artwork in H | No source or checked computed-style change when the same control changes open state |
 | Picture-wrapped summary image activation in probe D | Passed both directions and repeated-image close/reopen on the actual GitHub page |
 | Keyboard operation in probe C | Enter on the plain Programming summary opened it and closed Mathematics; full profile and other browsers remain unverified |
 
@@ -109,7 +111,7 @@ The earlier sequence testing close/reopen with the same fragment timed out. The 
 
 ## Controlled results on 2026-12-06
 
-The native-summary proposal does not satisfy the combined requirement of two horizontal controls, a shared full-width body, and an automatically styled selected control. Verdict for that combined requirement: **NOT VERIFIED**. No profile README layout was replaced on the strength of this proposal.
+The native-summary variants tested so far do not satisfy the combined requirement of two horizontal controls, a shared full-width body, and an automatically styled selected control. Verdict for that combined requirement: **NOT VERIFIED**. No profile README layout was replaced on the strength of this proposal.
 
 These measurements and actions used the actual GitHub Preview of this document at `0bc0bac`, in the Codex in-app browser. The browser engine version was not exposed by these observations. Browser-control timeouts were recovered before reading the resulting page state; a timed-out action was never counted as a pass without that check.
 
@@ -309,7 +311,32 @@ This intentionally invalid nesting checks parser repair, rather than proposing i
 
 Reuse the valid controls in D for this check. Their artwork stays at 160 × 32 px with the existing separate morning and night palettes. Compare the same Mathematics control while open and closed; compare the same Programming control while closed and open. Different colors between the two modes are not evidence of a selected-state style. Inspect the native marker separately from the image artwork.
 
-Actual-page layout and state results: pending.
+### Round 2 layout results
+
+Verdict: **NOT VERIFIED** for the requested layout. These results are from the actual GitHub page at `2037c25` in the same in-app browser. The desktop article content region was 846 px wide, starting at x = 370 px. Coordinates below are CSS pixels. Measurements of a closed body's bounding rectangle are not treated as visibility evidence; body dimensions below refer to the active mode only.
+
+| Variant / state | Summary arrangement | Active body / ownership | Result |
+| --- | --- | --- | --- |
+| E, Mathematics open | Image top coordinates differ by 78 px. `align="right"` right-aligns the Programming image; both details still compute to `display: block`, `float: none`, width 846 px despite `width="50%"`. | Mathematics body is 846 px wide. | Full-width body, but controls remain on separate rows. |
+| F, Mathematics open | Both image controls share the same top coordinate. | Body width 404.78 px, x = 398 px, inside its table/details. | Horizontal controls, but output is confined to its floated panel. |
+| F, Programming open | Both controls still share a row. Programming image moves from x = 861.72 px to x = 605.88 px when the first panel shrinks and the second grows. | Body width 412 px, x = 602.94 px: about 233 px to the right of the article's left edge. | No common body width/origin; control positions also depend on which content is expanded. |
+| F, Programming open, 390 × 844 viewport | Article content width is 309 px. Images are at the same x but their top coordinates differ by 68 px. | Programming body remains 412 px wide, exceeding the article by 103 px. | Controls wrap vertically and the nested output overflows the available width. |
+| G, Mathematics open / Programming closed | The two controls share a table header row. | The API repaired both details to end inside their original cells. Actual-page inspection found each details contains only its summary. The Programming spanning paragraph returned visible even though its corresponding details was closed. | Full-width rows escape the state owner and remain visible; rejected. |
+
+These failures have different causes. Width hints do not make block-level details share a row. Floating or placing the complete details in a cell keeps its body in that same formatting region. A later spanning cell cannot remain a descendant of details opened in an earlier cell: the table parser closes that element. None of these attributes provides independent placement of the summary and its body while preserving their state relationship.
+
+This eliminates the tested variants, not every conceivable GitHub-compatible HTML construction. The layout claim must continue to be judged by rendered ownership, geometry and both states; retained attributes or a screenshot of one favorable state are insufficient. The profile README remains unchanged.
+
+### Round 2 appearance results
+
+Verdict: **NOT VERIFIED** for state-driven selected image appearance. In D, Mathematics changed from open to closed and Programming from closed to open after clicking the Programming image. For each of those same controls, the image `src` and all checked computed properties were unchanged:
+
+- Summary: text color `rgb(31, 35, 40)`, transparent background, font weight `400`.
+- Image: opacity `1`, filter `none`, transparent background and border color `rgb(31, 35, 40)`.
+
+The comparison checks each mode against its own previous state, so the pre-existing morning/night color difference is not mistaken for selection feedback. This test establishes no automatic recoloring or image replacement in the existing markup. The native disclosure indicator is a separate browser-provided state cue; it is not a selected SVG variant. No reliable mechanism for deriving a picture source or selected artwork from the parent details `open` state has been found in this round.
+
+The viewport override was reset after the narrow check. Browser-control failures were recovered or left uncounted: an unavailable `checkVisibility()` helper and a timed-out combined read did not establish visibility. The explicit inactive-paragraph visibility result above came from a later successful single locator check.
 
 ### Source scope
 
