@@ -33,6 +33,7 @@ The API alone does not generate the heading anchors, so the published branch pag
 | Morning artwork and text fit a narrow viewport | Visually observed at about 409 px wide |
 | Opening Programming through its summary closes Mathematics | Passed on the updated profile |
 | Repeated-fragment click in probe C | Failed: after manually closing Programming, the same exact fragment did not reopen it |
+| Picture-wrapped summary image activation in probe D | Passed both directions and repeated-image close/reopen on the actual GitHub page |
 | Keyboard operation in probe C | Enter on the plain Programming summary opened it and closed Mathematics; full profile and other browsers remain unverified |
 
 ## Profile wording
@@ -127,7 +128,7 @@ The ordinary and exact fragment links were tested on the same page and group. Th
 
 The bare-image summary also has an independent problem: the rendered HTML contains `<summary><a ... href="...code-button.svg..."><img ...></a></summary>`. Clicking the image activates that anchor. Clicking the disclosure marker or a non-link part of the summary is a different action and must not be counted as a successful image-button test.
 
-A focused request to GitHub's official `POST /markdown` endpoint retained `<summary><picture><img ...></picture></summary>` without an image anchor, while preserving the shared details name. Probe D below tests that small correction on the actual page. API rendering alone is not an interaction pass.
+A focused request to GitHub's official `POST /markdown` endpoint retained `<summary><picture><img ...></picture></summary>` without an image anchor, while preserving the shared details name. Probe D below tests that small correction on the actual page. API rendering alone is not an interaction pass. The subsequent actual-page test at `e1cc3f4` passed both image-click directions and close/reopen; the detailed comparison is recorded under D.
 
 The existing SVG assets are fixed images; neither implementation supplies state-driven selected artwork. Native disclosure markers indicate open/closed state, but do not provide the requested custom tab selection style. The compact 160 × 32 sizing and distinct morning/night palettes remain in place.
 
@@ -229,7 +230,19 @@ This is a control for the image-link problem in A, not a horizontal-tab layout. 
 
 </details>
 
-Actual-page interaction result: pending.
+Actual-page interaction result at `e1cc3f4`: **VERIFIED** for correcting the bare-image activation problem in A. This verdict applies to image activation, not to the complete tab layout.
+
+The actual page retained `summary > themed-picture > picture > img`, without the image anchor present in A. In the same browser, clicking the bare image in A navigated to the SVG file, while clicking the wrapped image in D stayed on the document and changed the details state:
+
+| Action in D | Mathematics open | Programming open |
+| --- | --- | --- |
+| Initial rendered state | true | false |
+| Click the Programming image | false | true |
+| Click the Mathematics image | true | false |
+| Click the Mathematics image again | false | false |
+| Click that same Mathematics image once more | true | false |
+
+The picture wrapper corrects the image-click target. Both details remain article children with vertically stacked summaries and 846 px full-width bodies in the measured layout. Clicking the active summary can still close everything. It does not create shared tab-panel positioning, lock one mode open, or change the SVG selected appearance. The profile README retains its existing layout; this verified variant remains an isolated experiment.
 
 ### Source scope
 
