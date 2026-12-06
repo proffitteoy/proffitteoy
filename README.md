@@ -6,8 +6,8 @@
 </a>
 
 <div align="center">
-  <a href="#user-content-mathematics-mode"><img src="./assets/ui/math-button.svg?v=day-night" width="47%" alt="Mathematics — open the morning research studio"></a>
-  <a href="#user-content-programming-mode"><img src="./assets/ui/code-button.svg?v=day-night" width="47%" alt="Programming — open the late-night code studio"></a>
+  <a href="#user-content-mathematics-mode"><img src="./assets/ui/math-button.svg?v=compact-day-night" width="160" height="32" alt="Mathematics — open the morning research studio"></a>
+  <a href="#user-content-programming-mode"><img src="./assets/ui/code-button.svg?v=compact-day-night" width="160" height="32" alt="Programming — open the late-night code studio"></a>
 </div>
 
 <details name="profile-mode" open>
