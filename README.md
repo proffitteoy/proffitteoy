@@ -26,11 +26,14 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 - My current focus is topological data analysis, with several papers in pure mathematics, applied mathematics, and computer science.
 - I author and collaborate on a range of topological data analysis libraries.
 
-## Research Projects
+## Projects
 
 | Project | Description |
 | --- | --- |
 | <a href="https://github.com/proffitteoy/homology-operator-lab"><strong>homology-operator-lab</strong></a> / <a href="https://github.com/proffitteoy/homology-operator"><strong>homology-operator</strong></a> | <sub>RESEARCH · MANUSCRIPT IN PROGRESS</sub><br/>Boundary-matrix-driven homology operators combining persistent homology and geometric information.<br/><code>TDA</code> <code>F₂ Homology</code> |
+| <a href="https://github.com/Aequiludium/cocycle-rs"><strong>cocycle-rs</strong></a> | <sub>TDA LIBRARY</sub><br/>A pure Rust library for topological data analysis, supporting persistent homology and persistence diagram distances.<br/><code>Rust</code> <code>TDA</code> <code>Persistence</code> |
+| <a href="https://github.com/proffitteoy/Topp"><strong>Topp</strong></a> | <sub>DIAGRAM DISTANCE LIBRARY</sub><br/>A high-performance Python library for computing bottleneck and Wasserstein distances in topological data analysis.<br/><code>TDA</code> <code>Python</code> <code>Exact Matching</code> |
+| <a href="https://github.com/GUDHI/gudhi-devel"><strong>GUDHI/gudhi-devel</strong></a> | <sub>OPEN SOURCE CONTRIBUTION</sub><br/>Correctness fixes and cross-platform validation for core mathematical algorithms.<br/><code>C++</code> <code>Bottleneck Distance</code> <code>Python</code> |
 | <a href="https://github.com/proffitteoy/early-rumor-propagation-tda"><strong>early-rumor-propagation-tda</strong></a> | <sub>RESEARCH · PAPER SUBMITTED</sub><br/>Topological feature construction and persistent homology analysis of early rumor propagation trees.<br/><code>TDA</code> <code>Research</code> |
 
 [Switch to Programming](#user-content-programming-mode)
@@ -54,16 +57,6 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 - I lead my university's AI and quantitative investment organizations, with a focus on building academic platforms.
 
 ## Projects
-
-### Mathematical Software
-
-| Project | Description |
-| --- | --- |
-| <a href="https://github.com/Aequiludium/cocycle-rs"><strong>cocycle-rs</strong></a> | <sub>TDA LIBRARY</sub><br/>A pure Rust library for topological data analysis, supporting persistent homology and persistence diagram distances.<br/><code>Rust</code> <code>TDA</code> <code>Persistence</code> |
-| <a href="https://github.com/proffitteoy/Topp"><strong>Topp</strong></a> | <sub>DIAGRAM DISTANCE LIBRARY</sub><br/>A high-performance Python library for computing bottleneck and Wasserstein distances in topological data analysis.<br/><code>TDA</code> <code>Python</code> <code>Exact Matching</code> |
-| <a href="https://github.com/GUDHI/gudhi-devel"><strong>GUDHI/gudhi-devel</strong></a> | <sub>OPEN SOURCE CONTRIBUTION</sub><br/>Correctness fixes and cross-platform validation for core mathematical algorithms.<br/><code>C++</code> <code>Bottleneck Distance</code> <code>Python</code> |
-
-### Applications & Tools
 
 | Project | Description |
 | --- | --- |
