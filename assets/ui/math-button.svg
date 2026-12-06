@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="128" viewBox="0 0 560 128" role="img" aria-labelledby="title desc">
+  <title id="title">Mathematics</title>
+  <desc id="desc">08:20 — topology, homology, research. Open the mathematics panel.</desc>
+  <rect x="1" y="1" width="558" height="126" rx="16" fill="#161d2a" stroke="#5b514a" stroke-width="2"/>
+  <circle cx="27" cy="25" r="4" fill="#e6b681"/>
+  <text x="42" y="30" fill="#bea58a" font-family="monospace" font-size="12" letter-spacing="2">08:20 / RESEARCH</text>
+  <text x="26" y="75" fill="#f5ddbf" font-family="monospace" font-size="28" font-weight="700">Mathematics</text>
+  <text x="27" y="104" fill="#baa995" font-family="monospace" font-size="13">TOPOLOGY · HOMOLOGY · TDA</text>
+  <path d="M494 65h30m-10-10 10 10-10 10" fill="none" stroke="#e6b681" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

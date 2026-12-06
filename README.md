@@ -7,10 +7,11 @@
 
 # Profile mode experiment
 
+[Experiment notes](./docs/profile-mode-experiment.md)
+
 <div align="center">
-  <a href="#user-content-mathematics-mode">Mathematics</a>
-  ·
-  <a href="#user-content-programming-mode">Programming</a>
+  <a href="#user-content-mathematics-mode"><img src="./assets/ui/math-button.svg" width="47%" alt="Mathematics — open the research panel"></a>
+  <a href="#user-content-programming-mode"><img src="./assets/ui/code-button.svg" width="47%" alt="Programming — open the software panel"></a>
 </div>
 
 <details name="profile-mode" open>
