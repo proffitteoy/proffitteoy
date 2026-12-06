@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="128" viewBox="0 0 560 128" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-labelledby="title desc">
   <title id="title">Programming</title>
-  <desc id="desc">22:40 — mathematical software and open source. Open the programming panel.</desc>
-  <rect x="1" y="1" width="558" height="126" rx="16" fill="#141e2b" stroke="#355366" stroke-width="2"/>
-  <circle cx="27" cy="25" r="4" fill="#8bdac7"/>
-  <text x="42" y="30" fill="#8bb9c6" font-family="monospace" font-size="12" letter-spacing="2">22:40 / OPEN SOURCE</text>
-  <text x="26" y="75" fill="#d3f0ed" font-family="monospace" font-size="28" font-weight="700">Programming</text>
-  <text x="27" y="104" fill="#91afbf" font-family="monospace" font-size="13">SOFTWARE · COMPUTATION · TOOLS</text>
-  <path d="M494 65h30m-10-10 10 10-10 10" fill="none" stroke="#8bdac7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <desc id="desc">22:40. Open the programming panel.</desc>
+  <rect x="1" y="1" width="398" height="118" rx="16" fill="#0D1B33" stroke="#4C79AD" stroke-width="2"/>
+  <text x="24" y="36" fill="#8CBFF0" font-family="monospace" font-size="24" letter-spacing="1">22:40</text>
+  <text x="24" y="88" fill="#EAF3FF" font-family="monospace" font-size="40" font-weight="700">Programming</text>
 </svg>
