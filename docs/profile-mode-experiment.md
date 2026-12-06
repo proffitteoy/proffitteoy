@@ -27,12 +27,28 @@ The API alone does not generate the heading anchors, so the published branch pag
 | Both prefixed fragment links have matching target IDs inside the panels | Passed |
 | SVG buttons parse as standalone XML | Passed |
 | All local asset and documentation paths exist | Passed |
-| Programming button opens its panel and closes Mathematics | Passed on the initial prototype; recheck updated profile |
-| Mathematics button opens its panel and closes Programming | Pending browser test |
-| Images, text, and project links switch together | Pending browser test |
-| Mobile layout and keyboard operation | Pending browser test |
+| Programming button opens its panel and closes Mathematics | Passed on prototype `a228885`; latest click recheck interrupted by automation timeouts |
+| Mathematics button opens its panel and closes Programming | Passed on updated profile `a0af2b9` |
+| Supplied images, mode introductions, headings, and project links switch together | Observed on updated profile `a0af2b9`: programming fragment reload, then click to Mathematics |
+| Morning artwork and text fit a narrow viewport | Visually observed at about 409 px wide |
+| Summary toggle, repeated-fragment click, keyboard operation, and other browsers | Pending browser tests |
 
-After sign-in, the initial prototype was tested in the actual GitHub page: clicking Programming changed the URL to `#user-content-programming-mode`, collapsed Mathematics, expanded Programming, and replaced the visible artwork, introduction, and project links together. This was observed in the browser accessibility tree on commit `a228885`. The supplied artwork and expanded profile copy still require a follow-up interaction check.
+## Actual browser evidence
+
+The following results were observed on 2026-12-06 in the Codex in-app browser. The engine version was not captured. States below come from the actual page accessibility tree, not from the HTML source alone.
+
+| Revision and action | Mathematics | Programming | Visible content |
+| --- | --- | --- | --- |
+| `a228885`, initial load | Expanded | Collapsed | Initial mathematics sample |
+| `a228885`, click Programming image link | Collapsed | Expanded | Initial programming image, introduction, GUDHI and Iris-Terminal links |
+| `a0af2b9`, reload with `#user-content-programming-mode` | Collapsed | Expanded | Supplied late-night artwork, programming About Me, Open Source Contributions, Software & Tools |
+| `a0af2b9`, click Mathematics image link | Expanded | Collapsed | Supplied morning artwork, mathematics About Me, Research Interests, research project table |
+
+The updated mathematics view was also inspected in a screenshot: the supplied morning artwork and mathematical biography appeared together, and both image buttons stayed side by side in the narrow viewport.
+
+The programming fragment reload showed the supplied `profile-code.png` and the engineering biography, plus GUDHI, animeko, and the software project table. Clicking Mathematics changed the URL to `#user-content-mathematics-mode`; the programming body disappeared from the accessibility tree and the supplied `profile-math.png`, mathematical biography, interests, and research projects appeared.
+
+These observations verify the core accordion/fragment mechanism in the tested environment and the updated panel ownership. Later automation calls repeatedly timed out, so the remaining boundary checks were not completed. In particular, do not infer that the newest Programming click, closing and reopening the same fragment, summary keyboard behavior, or cross-browser compatibility has passed.
 
 ## Browser acceptance steps
 
