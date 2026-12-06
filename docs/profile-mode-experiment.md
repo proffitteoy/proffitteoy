@@ -244,6 +244,73 @@ The actual page retained `summary > themed-picture > picture > img`, without the
 
 The picture wrapper corrects the image-click target. Both details remain article children with vertically stacked summaries and 846 px full-width bodies in the measured layout. Clicking the active summary can still close everything. It does not create shared tab-panel positioning, lock one mode open, or change the SVG selected appearance. The profile README retains its existing layout; this verified variant remains an isolated experiment.
 
+## Layout and state round 2
+
+This round keeps the verified picture-summary activation and shared details names. Its primary claim is narrower than event handling: two summary image controls must occupy one horizontal row while the active body starts below that row, shares the article's left edge and fills the article width. Test both modes. A body that overflows from its cell or loses its details ancestor does not pass. A hard-coded width must also survive a narrow viewport.
+
+For geometric checks, summary image top coordinates must differ by at most 2 px; the active body's left edge and width must be within 2 px of the article content region. The inactive body must remain hidden and inside its respective details. State appearance is a separate check: record image sources and computed image/summary styles before and after activation; a disclosure triangle alone is not a recolored image button.
+
+### E. Legacy align and width on sibling details
+
+GitHub's Markdown API retains these attributes. This probe measures whether the browser actually uses them to position details; retained markup alone is not a layout result.
+
+<details name="probe-legacy-align" align="left" width="50%" open>
+<summary><picture><img src="../assets/ui/math-button.svg?v=compact-day-night" width="160" height="32" alt="Aligned layout Mathematics"></picture></summary>
+
+<p>Legacy mathematics body. Its width is measured against the article.</p>
+
+</details>
+
+<details name="probe-legacy-align" align="right" width="50%">
+<summary><picture><img src="../assets/ui/code-button.svg?v=compact-day-night" width="160" height="32" alt="Aligned layout Programming"></picture></summary>
+
+<p>Legacy programming body. Its width is measured against the article.</p>
+
+</details>
+
+### F. Floated tables with percentage-width bodies
+
+These sibling tables use the native `align="left"` attribute and compact width hints. Each details body contains a `width="100%"` table. Measure the resulting table/summary coordinates and body widths, including GitHub's table wrappers, before drawing any conclusion about shared full-width output.
+
+<table align="left" width="180">
+<tr><td>
+<details name="probe-float-tables" open>
+<summary><picture><img src="../assets/ui/math-button.svg?v=compact-day-night" width="160" height="32" alt="Float layout Mathematics"></picture></summary>
+<table width="100%"><tr><td><p>Floated mathematics body. Measure its width and parent.</p></td></tr></table>
+</details>
+</td></tr>
+</table>
+
+<table align="left" width="180">
+<tr><td>
+<details name="probe-float-tables">
+<summary><picture><img src="../assets/ui/code-button.svg?v=compact-day-night" width="160" height="32" alt="Float layout Programming"></picture></summary>
+<table width="100%"><tr><td><p>Floated programming body. Measure its width and parent.</p></td></tr></table>
+</details>
+</td></tr>
+</table>
+
+<br clear="all">
+
+### G. Crossing table cells to reach a spanning body
+
+This intentionally invalid nesting checks parser repair, rather than proposing it as an implementation. The source opens details inside header cells and closes them around later `colspan="2"` body rows. GitHub's Markdown API closes each details at its header-cell boundary: the spanning paragraphs then have no details ancestor. Actual-page checks must verify their ancestry and visibility after toggling. A full-width paragraph that remains visible in both states fails the interaction requirement.
+
+<table width="100%">
+<tr>
+<td width="50%"><details name="probe-spanning-cells" open><summary><picture><img src="../assets/ui/math-button.svg?v=compact-day-night" width="160" height="32" alt="Spanning layout Mathematics"></picture></summary></td>
+<td width="50%"><details name="probe-spanning-cells"><summary><picture><img src="../assets/ui/code-button.svg?v=compact-day-night" width="160" height="32" alt="Spanning layout Programming"></picture></summary></td>
+</tr>
+<tr><td colspan="2"><p>Spanning mathematics body. It must remain inside the mathematics details to be valid.</p></details></td></tr>
+<tr><td colspan="2"><p>Spanning programming body. It must remain inside the programming details to be valid.</p></details></td></tr>
+</table>
+
+### H. Appearance before and after opening
+
+Reuse the valid controls in D for this check. Their artwork stays at 160 × 32 px with the existing separate morning and night palettes. Compare the same Mathematics control while open and closed; compare the same Programming control while closed and open. Different colors between the two modes are not evidence of a selected-state style. Inspect the native marker separately from the image artwork.
+
+Actual-page layout and state results: pending.
+
 ### Source scope
 
 [GitHub Community #211160](https://github.com/orgs/community/discussions/211160), opened on 2026-10-24 with follow-up on 2026-11-02, reports navigation through the README Outline sidebar. The report does not test the explicit `#user-content-...` links used by this profile. Its standalone HTML example gives the target a literal matching ID. These are different navigation paths and require separate tests.
