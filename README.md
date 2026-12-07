@@ -72,7 +72,7 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 </td>
 <td width="55%" valign="top">
 
-<img src="./assets/generated/profile-code.png" alt="Late-night code studio with a C++ editor, a test terminal, and debugging notes under a desk lamp" width="460">
+<img src="./assets/generated/profile-code.png" alt="Moonlit code studio with a C++ editor, a test terminal, and debugging notes under a desk lamp" width="460">
 
 </td>
 </tr>

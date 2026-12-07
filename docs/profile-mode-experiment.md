@@ -6,7 +6,7 @@ This document records the mathematics/programming switch in GitHub-rendered Mark
 
 The two image buttons target headings inside a pair of sibling `<details name="profile-mode">` elements. Mathematics starts open. Each panel owns its image, introduction, and project links.
 
-The mathematics panel uses the supplied morning homology-study artwork; the programming panel uses the supplied late-night code-studio artwork. Both PNGs are copied byte-for-byte from the supplied originals. Each panel contains its own About Me section, topic headings, project descriptions, and links. Only the terminal header, navigation buttons, and contact footer are shared.
+The mathematics panel uses the supplied morning homology-study artwork; the programming panel uses the supplied replacement artwork `月光下的静谧编码.png`, stored as `assets/generated/profile-code.png`. Both PNGs are copied byte-for-byte from the supplied originals. Each panel contains its own About Me section, topic headings, project descriptions, and links. Only the terminal header, navigation buttons, and contact footer are shared.
 
 No client JavaScript, image service, cache invalidation, or new deployment is involved.
 
