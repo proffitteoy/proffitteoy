@@ -6,8 +6,8 @@
 </a>
 
 <div align="center">
-  <a href="#user-content-mathematics-mode"><img src="./assets/ui/math-button.svg?v=click-hint" width="160" height="52" alt="Mathematics — open the morning research studio"></a>
-  <a href="#user-content-programming-mode"><img src="./assets/ui/code-button.svg?v=click-hint" width="160" height="52" alt="Programming — open the late-night code studio"></a>
+  <a href="#user-content-mathematics-mode"><img src="./assets/ui/math-button.svg?v=click-em" width="160" height="52" alt="Mathematics — open the morning research studio"></a>
+  <a href="#user-content-programming-mode"><img src="./assets/ui/code-button.svg?v=click-em" width="160" height="52" alt="Programming — open the late-night code studio"></a>
 </div>
 
 <details name="profile-mode" open>
@@ -15,13 +15,13 @@
 
 ### Mathematics Mode
 
-<table>
-<tr>
-<td width="65%" valign="top">
-
 ## Hi, I'm Xuanliang Li 👋
 
 I'm a third-year mathematics undergraduate focused on data science and machine learning engineering, with over five years of programming experience. I enjoy breaking complex problems down into simple mathematical models and turning them into interpretable software solutions. I believe in the open-source community and actively contribute to its development.
+
+<table width="100%">
+<tr>
+<td width="45%" valign="top">
 
 ### 👺 About Me
 
@@ -29,9 +29,9 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 - I author and collaborate on a range of topological data analysis libraries.
 
 </td>
-<td width="35%" valign="top">
+<td width="55%" valign="top">
 
-<img src="./assets/generated/profile-math.png" alt="Morning sunlight in the mathematics studio, with homology notes, topology books, and a chain complex on the whiteboard" width="280">
+<img src="./assets/generated/profile-math.png" alt="Morning sunlight in the mathematics studio, with homology notes, topology books, and a chain complex on the whiteboard" width="460">
 
 </td>
 </tr>
@@ -56,13 +56,13 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 
 ### Programming Mode
 
-<table>
-<tr>
-<td width="65%" valign="top">
-
 ## Hi, I'm Xuanliang Li 👋
 
 I'm a third-year mathematics undergraduate focused on data science and machine learning engineering, with over five years of programming experience. I enjoy breaking complex problems down into simple mathematical models and turning them into interpretable software solutions. I believe in the open-source community and actively contribute to its development.
+
+<table width="100%">
+<tr>
+<td width="45%" valign="top">
 
 ### 👺 About Me
 
@@ -70,9 +70,9 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 - I lead my university's AI and quantitative investment organizations, with a focus on building academic platforms.
 
 </td>
-<td width="35%" valign="top">
+<td width="55%" valign="top">
 
-<img src="./assets/generated/profile-code.png" alt="Late-night code studio with a C++ editor, a test terminal, and debugging notes under a desk lamp" width="280">
+<img src="./assets/generated/profile-code.png" alt="Late-night code studio with a C++ editor, a test terminal, and debugging notes under a desk lamp" width="460">
 
 </td>
 </tr>
