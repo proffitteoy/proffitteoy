@@ -1,6 +1,6 @@
 # Profile mode experiment
 
-This branch tests a mathematics/programming switch in GitHub-rendered Markdown. It is a prototype, and the default-branch profile is unchanged.
+This document records the mathematics/programming switch in GitHub-rendered Markdown, its original experiments, and subsequent layout refinements. The original mode switch was merged in PR #4.
 
 ## What switches
 
@@ -42,7 +42,9 @@ The API alone does not generate the heading anchors, so the published branch pag
 
 The wording comes from the [pre-experiment README](https://github.com/proffitteoy/proffitteoy/blob/04c2d5b4b091a19052a11a12024f02293a23aeb5/README.md). Both panels reuse its full greeting and introduction. The four original About Me bullets and the full contact note are retained. The eight selected projects keep their original descriptions and technology tags. Role labels for Topp and Mathematician-Humanizer identify a distance library and a writing tool. Project selection follows the mathematical or engineering focus; ordering uses depth, complexity and contribution scope as described below.
 
-The new research-interest list and rewritten biographies have been removed. Each button shows its mode name and time on one line. Mathematics uses warm ivory, gold and brown; Programming uses deep navy and ice blue. The category subtitles and arrows are removed. Sizing follows [Primer medium control tokens](https://primer.style/product/primitives/size/): 32 px height and 12 px inline padding. Both SVGs and README image attributes are fixed at 160 × 32 px, with a 14 px semibold system-font label, 12 px time and 6 px corners. Percentage widths are removed so the buttons stay compact on wide pages. The image URLs carry the compact visual revision.
+The new research-interest list and rewritten biographies have been removed. Each button shows only its mode name, with a small `click me · 点击我` hint beneath it. The decorative times are removed from both the buttons and panel summaries. Mathematics uses warm ivory, gold and brown; Programming uses deep navy and ice blue. The category subtitles and arrows are removed. The colored control remains 160 × 32 px with a centered 14 px semibold system-font label and 6 px corners, following [Primer medium control tokens](https://primer.style/product/primitives/size/). Each SVG and README image is 160 × 52 px to include the 11 px hint below the control. The image URLs carry the click-hint visual revision.
+
+Each panel now places the original introduction and About Me text in the left 65% table column and its artwork in the right 35% column. Artwork is capped at 280 px wide instead of spanning the full panel; GitHub's normal image max-width can shrink it to its cell. The project table remains below at full width. This layout keeps the existing fragment targets and details ownership. GitHub Markdown API rendering for this revision retained both two-column tables, rendered the original headings and bullet lists inside their left cells, kept the artwork widths at 280 px, and preserved the shared details name. Both button SVGs parse as XML; local asset paths and diff formatting checks pass. The dated screenshots and layout probes below describe earlier revisions and are not acceptance evidence for this revision.
 
 The heading names in the historical interaction snapshots below refer to the revisions tested. The biography uses the original About Me heading; the project sections follow the mathematics and programming modes. Future body checks should use the mathematics bullet beginning "My current focus is topological data analysis" and the programming bullet beginning "I work on machine learning problems", together with the respective artwork. The mode fragment targets and exclusive group are unchanged.
 

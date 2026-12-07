@@ -6,16 +6,18 @@
 </a>
 
 <div align="center">
-  <a href="#user-content-mathematics-mode"><img src="./assets/ui/math-button.svg?v=compact-day-night" width="160" height="32" alt="Mathematics — open the morning research studio"></a>
-  <a href="#user-content-programming-mode"><img src="./assets/ui/code-button.svg?v=compact-day-night" width="160" height="32" alt="Programming — open the late-night code studio"></a>
+  <a href="#user-content-mathematics-mode"><img src="./assets/ui/math-button.svg?v=click-hint" width="160" height="52" alt="Mathematics — open the morning research studio"></a>
+  <a href="#user-content-programming-mode"><img src="./assets/ui/code-button.svg?v=click-hint" width="160" height="52" alt="Programming — open the late-night code studio"></a>
 </div>
 
 <details name="profile-mode" open>
-<summary><b>Mathematics · 08:20</b></summary>
+<summary><b>Mathematics</b></summary>
 
 ### Mathematics Mode
 
-<img src="./assets/generated/profile-math.png" alt="Morning sunlight in the mathematics studio, with homology notes, topology books, and a chain complex on the whiteboard" width="100%">
+<table>
+<tr>
+<td width="65%" valign="top">
 
 ## Hi, I'm Xuanliang Li 👋
 
@@ -25,6 +27,15 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 
 - My current focus is topological data analysis, with several papers in pure mathematics, applied mathematics, and computer science.
 - I author and collaborate on a range of topological data analysis libraries.
+
+</td>
+<td width="35%" valign="top">
+
+<img src="./assets/generated/profile-math.png" alt="Morning sunlight in the mathematics studio, with homology notes, topology books, and a chain complex on the whiteboard" width="280">
+
+</td>
+</tr>
+</table>
 
 ## Projects
 
@@ -41,11 +52,13 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 </details>
 
 <details name="profile-mode">
-<summary><b>Programming · 22:40</b></summary>
+<summary><b>Programming</b></summary>
 
 ### Programming Mode
 
-<img src="./assets/generated/profile-code.png" alt="Late-night code studio with a C++ editor, a test terminal, and debugging notes under a desk lamp" width="100%">
+<table>
+<tr>
+<td width="65%" valign="top">
 
 ## Hi, I'm Xuanliang Li 👋
 
@@ -55,6 +68,15 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 
 - I work on machine learning problems such as prediction, anomaly detection, and classification in open-source projects.
 - I lead my university's AI and quantitative investment organizations, with a focus on building academic platforms.
+
+</td>
+<td width="35%" valign="top">
+
+<img src="./assets/generated/profile-code.png" alt="Late-night code studio with a C++ editor, a test terminal, and debugging notes under a desk lamp" width="280">
+
+</td>
+</tr>
+</table>
 
 ## Projects
 
