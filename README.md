@@ -5,6 +5,10 @@
   </picture>
 </a>
 
+## Hi, I'm Xuanliang Li 👋
+
+I'm a third-year mathematics undergraduate focused on data science and machine learning engineering, with over five years of programming experience. I enjoy breaking complex problems down into simple mathematical models and turning them into interpretable software solutions. I believe in the open-source community and actively contribute to its development.
+
 <div align="center">
   <a href="#user-content-mathematics-mode"><img src="./assets/ui/math-button.svg?v=click-me" width="160" height="52" alt="Mathematics — open the morning research studio"></a>
   <a href="#user-content-programming-mode"><img src="./assets/ui/code-button.svg?v=click-me" width="160" height="52" alt="Programming — open the late-night code studio"></a>
@@ -14,10 +18,6 @@
 <summary><b>Mathematics</b></summary>
 
 ### Mathematics Mode
-
-## Hi, I'm Xuanliang Li 👋
-
-I'm a third-year mathematics undergraduate focused on data science and machine learning engineering, with over five years of programming experience. I enjoy breaking complex problems down into simple mathematical models and turning them into interpretable software solutions. I believe in the open-source community and actively contribute to its development.
 
 <table width="100%">
 <tr>
@@ -54,10 +54,6 @@ I'm a third-year mathematics undergraduate focused on data science and machine l
 <summary><b>Programming</b></summary>
 
 ### Programming Mode
-
-## Hi, I'm Xuanliang Li 👋
-
-I'm a third-year mathematics undergraduate focused on data science and machine learning engineering, with over five years of programming experience. I enjoy breaking complex problems down into simple mathematical models and turning them into interpretable software solutions. I believe in the open-source community and actively contribute to its development.
 
 <table width="100%">
 <tr>
